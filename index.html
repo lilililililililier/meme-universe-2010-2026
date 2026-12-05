@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="一座可以旋转、探索与共同修订的中文网络梗宇宙。">
+  <title>梗百科 · 宇宙！臣服于人类的梗之艺术下吧！</title>
+  <link rel="stylesheet" href="styles.css?v=20261205f">
+  <script defer src="meme-data.js?v=20261205f"></script>
+  <script defer src="app.js?v=20261205f"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="梗百科，返回球状词云">
+      <span class="brand-orbit" aria-hidden="true"><i></i></span>
+      <span>梗百科</span>
+      <small>MEME ARCHIVE</small>
+    </a>
+    <nav class="header-actions" aria-label="全局操作">
+      <button class="nav-button" id="openSearch" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <span>搜索模式</span><kbd>/</kbd>
+      </button>
+      <button class="nav-button nav-button-accent" id="openAdd" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>添加梗</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="view home-view" id="homeView" aria-labelledby="heroTitle">
+      <div class="star-field" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> HUMAN MEME OBSERVATORY · 2010—2026</p>
+        <h1 class="rainbow-title" id="heroTitle">宇宙！臣服于人类的<br>梗之艺术下吧！</h1>
+        <p class="hero-note">每一个词，都是一颗曾被人类点亮的星。</p>
+      </div>
+
+      <div class="archive-stats" aria-label="档案统计">
+        <div><strong id="memeCount">—</strong><span>收录词条</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong id="rankedCount">—</strong><span>播放热度档案</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong>2010+</strong><span>时间坐标</span></div>
+      </div>
+
+      <section class="cloud-shell" id="cloudShell" aria-label="可旋转的三维梗词云">
+        <div class="nebula" aria-hidden="true"></div>
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <canvas id="wordCloud" tabindex="0" aria-label="拖动旋转词云，滚轮或按钮缩放，点击词条查看详情。也可使用搜索模式查找全部词条。"></canvas>
+        <div class="cloud-loading" id="cloudLoading"><span class="loading-orbit"></span><p>正在校准梗之轨道…</p></div>
+        <div class="cloud-empty" id="cloudEmpty" hidden>
+          <p>词云数据尚未载入。</p>
+          <button type="button" id="emptyAdd">添加第一颗梗星</button>
+        </div>
+        <div class="cloud-crosshair" aria-hidden="true"><span></span><span></span></div>
+        <div class="word-tooltip" id="wordTooltip" hidden></div>
+      </section>
+
+      <div class="cloud-toolbar" aria-label="词云控制">
+        <button type="button" id="zoomOut" aria-label="缩小词云" title="缩小">−</button>
+        <button type="button" id="resetCloud" class="toolbar-wide">重置轨道</button>
+        <button type="button" id="zoomIn" aria-label="放大词云" title="放大">＋</button>
+        <span></span>
+        <button type="button" id="toggleRotation" class="toolbar-wide" aria-pressed="false">暂停自转</button>
+        <button type="button" id="randomMeme" class="toolbar-wide">随机穿越</button>
+      </div>
+
+      <div class="cloud-caption">
+        <span class="live-dot" aria-hidden="true"></span>
+        <p>拖动旋转 · 滚轮缩放 · 点击穿越</p>
+        <span id="zoomLabel">100%</span>
+      </div>
+
+      <aside class="rank-legend" aria-label="词云图例">
+        <span>01</span>
+        <p>字号映射真实播放热度<br><small>无数据词条不参与热度排名</small></p>
+      </aside>
+
+      <div class="nailong" aria-label="奶龙在右下角守望梗宇宙" role="img" title="奶龙形象来源：第七印象官方网站">
+        <img src="assets/nailong.png" alt="" draggable="false">
+        <span>奶龙 · 宇宙观察员</span>
+      </div>
+    </section>
+
+    <section class="view detail-view" id="detailView" hidden aria-live="polite">
+      <div class="detail-stars" aria-hidden="true"></div>
+      <article class="meme-article" id="memeArticle">
+        <button class="back-link" id="backHome" type="button"><span aria-hidden="true">←</span> 返回梗宇宙</button>
+        <div class="detail-index" id="detailIndex"></div>
+        <header class="meme-header">
+          <p class="detail-kicker">HUMAN MEMORY FRAGMENT / 人类记忆碎片</p>
+          <h1 id="memeName"></h1>
+          <p class="meme-time" id="memeTime"></p>
+          <div class="meme-metrics" id="memeMetrics"></div>
+        </header>
+        <div class="meme-body">
+          <p class="meme-source" id="memeSource"></p>
+          <p class="meme-usage" id="memeUsage"></p>
+        </div>
+        <section class="media-section" id="imageSection" hidden>
+          <p class="media-whisper">让图片唤醒你对此梗的回忆吧！</p>
+          <figure><img id="memeImage" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption id="imageCaption"></figcaption></figure>
+        </section>
+        <section class="media-section video-section" id="videoSection" hidden>
+          <p class="media-whisper">相信你一定迫不及待的需要打开了吧！</p>
+          <a class="video-link" id="memeVideo" target="_self" rel="noopener noreferrer"><span class="play-icon" aria-hidden="true">▶</span><span class="video-copy"><small>OPEN VIDEO ARCHIVE · 当前窗口打开</small><strong>打开此梗的视频档案</strong><code id="memeVideoUrl"></code></span><span aria-hidden="true">↗</span></a>
+        </section>
+        <details class="evidence-section" id="evidenceSection">
+          <summary>考据与数据说明 <span>展开</span></summary>
+          <div id="evidenceContent"></div>
+        </details>
+        <section class="related-section" id="relatedSection" hidden aria-labelledby="relatedTitle">
+          <h2 id="relatedTitle">同年代梗星 · 附近的星座</h2>
+          <div class="related-chips" id="relatedChips"></div>
+        </section>
+        <div class="detail-actions">
+          <button class="correction-button" id="openCorrection" type="button">梗同志你好，如果你发现该梗有错误或是想上传图片/视频链接，非常欢迎！</button>
+        </div>
+        <section class="comments-section" aria-labelledby="commentsTitle">
+          <div class="comments-heading"><div><p>MEMORY ECHOES</p><h2 id="commentsTitle">请留下你宝贵的梗回忆吧！</h2></div><span id="commentCount">0 则回响</span></div>
+          <form id="commentForm" class="comment-form">
+            <label><span>你的署名 <small>（可留白）</small></span><input id="commentAuthor" name="author" maxlength="24" autocomplete="nickname" placeholder="一位路过的梗同志"></label>
+            <label><span>梗回忆</span><textarea id="commentText" name="comment" required maxlength="500" rows="4" placeholder="那一天，人类第一次听见这个梗……"></textarea><small class="character-count"><b id="commentChars">0</b>/500</small></label>
+            <button type="submit">把回忆留在这里 <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="comment-list" id="commentList"></div>
+        </section>
+      </article>
+      <div class="lili" aria-label="荧光蓝色的 lili 固定在右下角" role="img">
+        <svg viewBox="0 0 220 240" aria-hidden="true">
+          <path class="lili-orbit" d="M20 160c-20-60 60-122 133-89 59 27 60 96 8 125-50 28-90 7-72-23 17-29 74-21 96 4"/>
+          <path class="lili-body" d="M58 116 49 59l42 27q20-9 40 0l41-27-8 58c16 20 18 54 5 76-15 27-100 27-116 0-14-23-12-56 5-77Z"/>
+          <path class="lili-line" d="M74 137h1m72 0h1M98 154q14 13 28 0M55 148l-34-7m35 21-37 5m143-19 34-7m-35 21 37 5"/>
+          <circle class="lili-eye" cx="77" cy="137" r="5"/><circle class="lili-eye" cx="147" cy="137" r="5"/>
+          <text x="112" y="199" text-anchor="middle">LILI</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal search-modal" id="searchDialog" aria-labelledby="searchTitle">
+    <div class="modal-frame">
+      <header class="modal-header"><div><p>FIND A MEMORY</p><h2 id="searchTitle">搜索梗宇宙</h2></div><button class="modal-close" type="button" data-close="searchDialog" aria-label="关闭搜索">×</button></header>
+      <div class="search-controls">
+        <label class="search-input"><span class="sr-only">模糊搜索梗</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg><input id="searchInput" type="search" placeholder="输入梗名、来源或用法…" autocomplete="off"><kbd>/</kbd></label>
+        <div class="filter-row">
+          <label><span>年份</span><select id="yearFilter"><option value="">全部年份</option></select></label>
+          <label><span>月份</span><select id="monthFilter"><option value="">全部月份</option></select></label>
+          <label class="sort-control"><span>排序方式</span><select id="sortMode"><option value="hot">梗热度排名</option><option value="year">时间由近到远</option><option value="name">梗名笔画排序</option></select></label>
+        </div>
+      </div>
+      <div class="search-summary" id="searchSummary"></div>
+      <div class="search-results" id="searchResults"></div>
+      <footer class="search-footer"><span>↑ ↓ 浏览</span><span>Enter 打开</span><span>Esc 关闭</span></footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal form-modal" id="addDialog" aria-labelledby="addTitle">
+    <div class="modal-frame">
+      <header class="modal-header"><div><p>NEW MEMORY FRAGMENT</p><h2 id="addTitle">添加一颗新梗星</h2></div><button class="modal-close" type="button" data-close="addDialog" aria-label="关闭添加梗">×</button></header>
+      <form id="addForm" class="archive-form">
+        <p class="form-notice">新梗会保存在当前浏览器，并立即加入球状词云。请勿把未知信息写成确定事实。</p>
+        <label class="full"><span>梗本身 *</span><input name="name" required maxlength="50" placeholder="这个梗叫什么？"></label>
+        <label><span>年份 *</span><input name="year" type="number" required min="2010" max="2026" value="2026"></label>
+        <label><span>月份</span><select name="month"><option value="">待考</option></select></label>
+        <label class="full"><span>梗之来源 *</span><textarea name="source" required maxlength="1000" rows="4" placeholder="它最初从哪里诞生？"></textarea></label>
+        <label class="full"><span>梗使用方法 *</span><textarea name="usage" required maxlength="500" rows="3" placeholder="什么情况下可以抛出它？"></textarea></label>
+        <label class="full"><span>视频链接</span><input name="video" type="url" inputmode="url" placeholder="https://…"></label>
+        <label class="full"><span>图片链接</span><input name="image" type="url" inputmode="url" placeholder="https://…"></label>
+        <button class="form-submit full" type="submit">送入梗宇宙 <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal form-modal" id="correctionDialog" aria-labelledby="correctionTitle">
+    <div class="modal-frame">
+      <header class="modal-header"><div><p>REPAIR THE ARCHIVE</p><h2 id="correctionTitle">提交修正</h2></div><button class="modal-close" type="button" data-close="correctionDialog" aria-label="关闭修正">×</button></header>
+      <form id="correctionForm" class="archive-form">
+        <p class="form-notice" id="correctionFor"></p>
+        <label class="full"><span>修正类型</span><select name="type"><option>资料有误</option><option>补充来源</option><option>上传图片链接</option><option>上传视频链接</option><option>其他建议</option></select></label>
+        <label class="full"><span>修正内容 *</span><textarea name="message" required maxlength="1000" rows="5" placeholder="请写下正确资料、出处或媒体链接……"></textarea></label>
+        <label class="full"><span>参考链接</span><input name="reference" type="url" inputmode="url" placeholder="https://…（可选）"></label>
+        <button class="form-submit full" type="submit">保存修正提案 <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">梗宇宙需要 JavaScript 才能旋转。请启用后重新打开。</div></noscript>
+</body>
+</html>
